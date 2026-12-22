@@ -1,23 +1,27 @@
 {
-  "name": "Disciple Tools - Data Reporting GCP Provider",
+  "name": "Disciple.Tools - Data Reporting GCP Provider",
   "version": "1.0.1",
-  "download_url": "https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp/releases/latest/download/disciple-tools-data-reporting-provider-gcp.zip",
-  "sections": {
-    "description": "Disciple Tools - Data Reporting.",
-    "installation": "(Required) You must have Disciple.Tools Theme installed before using this plugin. Once Disciple.Tools is installed, you can use the normal Plugin system to install the plugin.",
-    "changelog": ""
-  },
   "last_updated": "2020-12-24",
-  "upgrade_notice": "Add missing vendor files",
-  "requires": "4.7",
-  "tested": "5.6",
-  "banners": {
-    "low": "https://raw.githubusercontent.com/DiscipleTools/disciple-tools-version-control/master/images/dt-placeholder-772x250.jpg",
-    "high": "https://raw.githubusercontent.com/DiscipleTools/disciple-tools-version-control/master/images/dt-placeholder-1544x500.jpg"
-  },
   "author": "cairocoder01",
   "author_homepage": "https://github.com/cairocoder01",
-  "homepage": "https://github.com/Data Reporting/disciple-tools-data-reporting-provider-gcp",
-  "license_url": "https://github.com/Data Reporting/disciple-tools-data-reporting-provider-gcp/blob/master/LICENSE",
-  "readme_url": ""
+  "git_owner": "cairocoder01",
+  "git_repo": "disciple-tools-data-reporting-provider-gcp",
+  "download_url": "https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp/releases/latest/download/disciple-tools-data-reporting-provider-gcp.zip",
+  "homepage": "https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp",
+  "issues_url": "https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp/issues",
+  "license_url": "https://raw.githubusercontent.com/cairocoder01/disciple-tools-data-reporting-provider-gcp/master/LICENSE",
+  "readme_url": "https://raw.githubusercontent.com/cairocoder01/disciple-tools-data-reporting-provider-gcp/master/README.md",
+  "requires": "4.7",
+  "tested": "5.6",
+  "upgrade_notice": "Add missing vendor files",
+  "banners": {
+    "low": "https://raw.githubusercontent.com/DiscipleTools/disciple-tools-plugin-starter-template/master/documentation/banner.png",
+    "high": "https://raw.githubusercontent.com/DiscipleTools/disciple-tools-plugin-starter-template/master/documentation/banner.png"
+  },
+  "icon": "https://raw.githubusercontent.com/DiscipleTools/disciple-tools-plugin-starter-template/master/documentation/icon.png",
+  "sections": {
+    "description": "Disciple.Tools - Data Reporting GCP Provider adds the Google Cloud Storage provider to the Disciple.Tools Data Reporting plugin.",
+    "installation": "(Required) You must have Disciple.Tools Theme installed before using this plugin. Once Disciple.Tools is installed, you can use the normal Plugin system to install the plugin.",
+    "changelog": ""
+  }
 }

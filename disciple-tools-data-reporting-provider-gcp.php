@@ -1,12 +1,15 @@
 <?php
 /**
- * Plugin Name: Disciple Tools - Data Reporting GCP Provider
+ * Plugin Name: Disciple.Tools - Data Reporting GCP Provider
  * Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp
- * Description: Disciple Tools - Data Reporting GCP Provider adds the Google Cloud Storage provider to the Disciple Tools Data Reporting plugin
+ * Description: Disciple.Tools - Data Reporting GCP Provider adds the Google Cloud Storage provider to the Disciple.Tools Data Reporting plugin
+ * Text Domain: disciple-tools-data-reporting-provider-gcp
+ * Domain Path: /languages
  * Version:  1.0.1
  * Author URI: https://github.com/cairocoder01
  * GitHub Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp
  * Requires at least: 4.7.0
+ * Requires PHP: 8.2
  * (Requires 4.7+ because of the integration of the REST API at 4.7 and the security requirements of this milestone version.)
  * Tested up to: 5.5
  *
@@ -36,8 +39,8 @@ function dt_data_reporting_provider_gcp_plugin() {
     /*
      * Check if the Disciple.Tools theme is loaded and is the latest required version
      */
-    $is_theme_dt = strpos( $wp_theme->get_template(), "disciple-tools-theme" ) !== false || $wp_theme->name === "Disciple Tools";
-    if ( $is_theme_dt && version_compare( $version, $dt_data_reporting_provider_gcp_required_dt_theme_version, "<" ) ) {
+    $is_theme_dt = class_exists( 'Disciple_Tools' );
+    if ( $is_theme_dt && version_compare( $version, $dt_data_reporting_provider_gcp_required_dt_theme_version, '<' ) ) {
         add_action( 'admin_notices', 'dt_data_reporting_provider_gcp_plugin_hook_admin_notice' );
         add_action( 'wp_ajax_dismissed_notice_handler', 'dt_hook_ajax_notice_handler' );
         return false;
@@ -59,7 +62,18 @@ function dt_data_reporting_provider_gcp_plugin() {
         return DT_Data_Reporting_Provider_GCP_Plugin::get_instance();
     }
 }
-add_action( 'after_setup_theme', 'dt_data_reporting_provider_gcp_plugin' );
+add_action( 'after_setup_theme', 'dt_data_reporting_provider_gcp_plugin', 20 );
+
+//register the D.T Plugin
+add_filter( 'dt_plugins', function ( $plugins ){
+    $plugin_data = get_file_data( __FILE__, [ 'Version' => 'Version', 'Plugin Name' => 'Plugin Name' ], false );
+    $plugins['disciple-tools-data-reporting-provider-gcp'] = [
+        'plugin_url' => trailingslashit( plugin_dir_url( __FILE__ ) ),
+        'version' => $plugin_data['Version'] ?? null,
+        'name' => $plugin_data['Plugin Name'] ?? null,
+    ];
+    return $plugins;
+});
 
 /**
  * Singleton class for setting up the plugin.
@@ -80,8 +94,6 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
     public $version;
     public $dir_path = '';
     public $dir_uri = '';
-    public $img_uri = '';
-    public $includes_path;
 
     /**
      * Returns the instance.
@@ -111,7 +123,7 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
      * @return void
      */
     private function __construct() {
-        add_action( "admin_head", array( $this, "add_styles" ) );
+        add_action( 'admin_head', array( $this, 'add_styles' ) );
     }
 
     public function add_styles() {
@@ -153,16 +165,9 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
         $this->dir_path     = trailingslashit( plugin_dir_path( __FILE__ ) );
         $this->dir_uri      = trailingslashit( plugin_dir_url( __FILE__ ) );
 
-        // Plugin directory paths.
-        $this->includes_path      = trailingslashit( $this->dir_path . 'includes' );
-
-        // Plugin directory URIs.
-        $this->img_uri      = trailingslashit( $this->dir_uri . 'img' );
-
         // Admin and settings variables
         $this->token             = 'dt_data_reporting_provider_gcp_plugin';
         $this->version             = '1.0.1';
-
     }
 
     /**
@@ -173,31 +178,6 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
      * @return void
      */
     private function setup_actions() {
-
-        if ( is_admin() ){
-            // Check for plugin updates
-            if ( ! class_exists( 'Puc_v4_Factory' ) ) {
-                require( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' );
-            }
-            /**
-             * Below is the publicly hosted .json file that carries the version information. This file can be hosted
-             * anywhere as long as it is publicly accessible. You can download the version file listed below and use it as
-             * a template.
-             * Also, see the instructions for version updating to understand the steps involved.
-             * @see https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-the-Starter-Plugin
-             * @todo enable this section with your own hosted file
-             * @todo An example of this file can be found in /includes/admin/disciple-tools-data-reporting-provider-gcp-version-control.json
-             * @todo It is recommended to host this version control file outside the project itself. Github is a good option for delivering static json.
-             */
-
-            $hosted_json = "https://raw.githubusercontent.com/cairocoder01/disciple-tools-data-reporting-provider-gcp/master/disciple-tools-data-reporting-provider-gcp-version-control.json";
-            Puc_v4_Factory::buildUpdateChecker(
-                $hosted_json,
-                __FILE__,
-                'disciple-tools-data-reporting-provider-gcp'
-            );
-
-        }
 
         // Internationalize the text strings used.
         add_action( 'init', array( $this, 'i18n' ), 2 );
@@ -217,7 +197,7 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
      * @param $providers
      * @return mixed
      */
-    public function data_reporting_providers( $providers) {
+    public function data_reporting_providers( $providers ) {
         $providers ['gcp'] = [
             'name' => 'Google Cloud',
             'flatten' => true,
@@ -274,14 +254,14 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
                 'message' => "Credentials have not been set. Please update in <a href='$settings_link'>Settings</a>",
             ];
         } else {
-            $columns = array_map(function ( $column) {
+            $columns = array_map(function ( $column ) {
                 return $column['name'];
             }, $columns);
             // TODO: do not hardcode maxmemory value
             $csv = fopen( 'php://temp/maxmemory:' . ( 100 * 1024 * 1024 ), 'r+' );
             fputcsv( $csv, $columns );
             // loop over the rows, outputting them
-            foreach ($rows as $row) {
+            foreach ( $rows as $row ) {
                 fputcsv( $csv, $row );
             }
             rewind( $csv );
@@ -292,7 +272,7 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
                 'keyFile' => json_decode( $credentials, true ),
                 'projectId' => $project_id
             ]);
-            $obj_name = "{$type}_" . strval( gmdate( 'Ymdhi', time() ) ) . ".csv";
+            $obj_name = "{$type}_" . strval( gmdate( 'Ymdhi', time() ) ) . '.csv';
             $bucket = $storage->bucket( $bucket_name );
             // TODO: RBAC Support
             try {
@@ -306,7 +286,7 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
                     'type' => 'success',
                     'message' => "$obj_name successfully uploaded to GCP Storage",
                 ];
-            } catch (Google\Cloud\Core\Exception\GoogleException $e) {
+            } catch ( Google\Cloud\Core\Exception\GoogleException $e ) {
             //} catch (Google\Cloud\Core\Exception\ServiceException $e) {
                 $code = $e->getCode();
                 $error_message = $e->getMessage();
@@ -543,12 +523,11 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
     public static function activation() {
 
         // Confirm 'Administrator' has 'manage_dt' privilege. This is key in 'remote' configuration when
-        // Disciple Tools theme is not installed, otherwise this will already have been installed by the Disciple Tools Theme
+        // Disciple.Tools theme is not installed, otherwise this will already have been installed by the Disciple.Tools Theme
         $role = get_role( 'administrator' );
         if ( !empty( $role ) ) {
             $role->add_cap( 'manage_dt' ); // gives access to dt plugin options
         }
-
     }
 
     /**
@@ -570,7 +549,7 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
      * @return void
      */
     public function i18n() {
-        load_plugin_textdomain( 'dt_data_reporting_provider_gcp_plugin', false, trailingslashit( dirname( plugin_basename( __FILE__ ) ) ). 'languages' );
+        load_plugin_textdomain( 'disciple-tools-data-reporting-provider-gcp', false, trailingslashit( dirname( plugin_basename( __FILE__ ) ) ). 'languages' );
     }
 
     /**
@@ -616,7 +595,7 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
      * @access public
      */
     public function __call( $method = '', $args = array() ) {
-        _doing_it_wrong( "dt_data_reporting_provider_gcp_plugin::" . esc_html( $method ), 'Method does not exist.', '0.1' );
+        _doing_it_wrong( 'dt_data_reporting_provider_gcp_plugin::' . esc_html( $method ), 'Method does not exist.', '0.1' );
         unset( $method, $args );
         return null;
     }
@@ -631,9 +610,9 @@ function dt_data_reporting_provider_gcp_plugin_hook_admin_notice() {
     global $dt_data_reporting_provider_gcp_required_dt_theme_version;
     $wp_theme = wp_get_theme();
     $current_version = $wp_theme->version;
-    $message = __( "'Disciple Tools - Data Reporting Provider GCP' plugin requires 'Disciple Tools' theme to work. Please activate 'Disciple Tools' theme or make sure it is latest version.", "dt_data_reporting_provider_gcp_plugin" );
-    if ( $wp_theme->get_template() === "disciple-tools-theme" ){
-        $message .= sprintf( esc_html__( 'Current Disciple Tools version: %1$s, required version: %2$s', 'dt_data_reporting_provider_gcp_plugin' ), esc_html( $current_version ), esc_html( $dt_data_reporting_provider_gcp_required_dt_theme_version ) );
+    $message = __( "'Disciple.Tools - Data Reporting GCP Provider' plugin requires 'Disciple.Tools' theme to work. Please activate 'Disciple.Tools' theme or make sure it is latest version.", 'disciple-tools-data-reporting-provider-gcp' );
+    if ( $wp_theme->get_template() === 'disciple-tools-theme' ){
+        $message .= sprintf( esc_html__( ' Current Disciple.Tools version: %1$s, required version: %2$s', 'disciple-tools-data-reporting-provider-gcp' ), esc_html( $current_version ), esc_html( $dt_data_reporting_provider_gcp_required_dt_theme_version ) );
     }
     // Check if it's been dismissed...
     if ( ! get_option( 'dismissed-dt-data-reporting-provider-gcp', false ) ) { ?>
@@ -661,12 +640,37 @@ function dt_data_reporting_provider_gcp_plugin_hook_admin_notice() {
 /**
  * AJAX handler to store the state of dismissible notices.
  */
-if ( !function_exists( "dt_hook_ajax_notice_handler" )){
+if ( !function_exists( 'dt_hook_ajax_notice_handler' ) ){
     function dt_hook_ajax_notice_handler(){
         check_ajax_referer( 'wp_rest_dismiss', 'security' );
-        if ( isset( $_POST["type"] ) ){
-            $type = sanitize_text_field( wp_unslash( $_POST["type"] ) );
+        if ( isset( $_POST['type'] ) ){
+            $type = sanitize_text_field( wp_unslash( $_POST['type'] ) );
             update_option( 'dismissed-' . $type, true );
         }
     }
 }
+
+/**
+ * Check for plugin updates even when the active theme is not Disciple.Tools
+ *
+ * Below is the publicly hosted .json file that carries the version information. This file can be hosted
+ * anywhere as long as it is publicly accessible.
+ * @see https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-the-Starter-Plugin
+ */
+add_action( 'plugins_loaded', function (){
+    if ( ( is_admin() || wp_doing_cron() ) && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ){
+        // Check for plugin updates
+        if ( ! class_exists( 'Puc_v4_Factory' ) ) {
+            if ( file_exists( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' ) ){
+                require( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' );
+            }
+        }
+        if ( class_exists( 'Puc_v4_Factory' ) ){
+            Puc_v4_Factory::buildUpdateChecker(
+                'https://raw.githubusercontent.com/cairocoder01/disciple-tools-data-reporting-provider-gcp/master/disciple-tools-data-reporting-provider-gcp-version-control.json',
+                __FILE__,
+                'disciple-tools-data-reporting-provider-gcp'
+            );
+        }
+    }
+} );
