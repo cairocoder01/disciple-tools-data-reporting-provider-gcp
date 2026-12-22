@@ -39,7 +39,7 @@ function dt_data_reporting_provider_gcp_plugin() {
     /*
      * Check if the Disciple.Tools theme is loaded and is the latest required version
      */
-    $is_theme_dt = strpos( $wp_theme->get_template(), "disciple-tools-theme" ) !== false || $wp_theme->name === "Disciple Tools";
+    $is_theme_dt = class_exists( 'Disciple_Tools' );
     if ( $is_theme_dt && version_compare( $version, $dt_data_reporting_provider_gcp_required_dt_theme_version, "<" ) ) {
         add_action( 'admin_notices', 'dt_data_reporting_provider_gcp_plugin_hook_admin_notice' );
         add_action( 'wp_ajax_dismissed_notice_handler', 'dt_hook_ajax_notice_handler' );
@@ -62,7 +62,7 @@ function dt_data_reporting_provider_gcp_plugin() {
         return DT_Data_Reporting_Provider_GCP_Plugin::get_instance();
     }
 }
-add_action( 'after_setup_theme', 'dt_data_reporting_provider_gcp_plugin' );
+add_action( 'after_setup_theme', 'dt_data_reporting_provider_gcp_plugin', 20 );
 
 //register the D.T Plugin
 add_filter( 'dt_plugins', function ( $plugins ){
