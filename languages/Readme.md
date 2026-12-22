@@ -2,4 +2,4 @@
 {translation-domain}-{localisation}.po
  
 ex:  
-dT_Data_Reporting_Provider_Sample_plugin.fr_FR.po
+disciple-tools-data-reporting-provider-gcp-fr_FR.po

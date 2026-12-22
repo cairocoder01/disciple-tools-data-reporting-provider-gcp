@@ -94,8 +94,6 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
     public $version;
     public $dir_path = '';
     public $dir_uri = '';
-    public $img_uri = '';
-    public $includes_path;
 
     /**
      * Returns the instance.
@@ -166,12 +164,6 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
         // Main plugin directory path and URI.
         $this->dir_path     = trailingslashit( plugin_dir_path( __FILE__ ) );
         $this->dir_uri      = trailingslashit( plugin_dir_url( __FILE__ ) );
-
-        // Plugin directory paths.
-        $this->includes_path      = trailingslashit( $this->dir_path . 'includes' );
-
-        // Plugin directory URIs.
-        $this->img_uri      = trailingslashit( $this->dir_uri . 'img' );
 
         // Admin and settings variables
         $this->token             = 'dt_data_reporting_provider_gcp_plugin';
