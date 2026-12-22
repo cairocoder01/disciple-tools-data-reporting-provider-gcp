@@ -7,6 +7,7 @@
  * Author URI: https://github.com/cairocoder01
  * GitHub Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp
  * Requires at least: 4.7.0
+ * Requires PHP: 8.2
  * (Requires 4.7+ because of the integration of the REST API at 4.7 and the security requirements of this milestone version.)
  * Tested up to: 5.5
  *
