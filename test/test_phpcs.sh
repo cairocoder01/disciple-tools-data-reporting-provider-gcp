@@ -2,11 +2,11 @@
 
 set -e
 
-cd "$(dirname "${BASH_SOURCE[0]}")/../../../"
+cd "$(dirname "${BASH_SOURCE[0]}")/../"
 
 if [ "$(php -r 'echo version_compare( phpversion(), "7.0", ">=" ) ? 1 : 0;')" != 1 ] ; then
     vendor/bin/phpcs disciple-tools-data-reporting-provider-gcp.php
     exit
 fi
 
-eval vendor/bin/phpcs -s
+eval vendor/bin/phpcs
