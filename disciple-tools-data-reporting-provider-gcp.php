@@ -3,6 +3,8 @@
  * Plugin Name: Disciple Tools - Data Reporting GCP Provider
  * Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp
  * Description: Disciple Tools - Data Reporting GCP Provider adds the Google Cloud Storage provider to the Disciple Tools Data Reporting plugin
+ * Text Domain: disciple-tools-data-reporting-provider-gcp
+ * Domain Path: /languages
  * Version:  1.0.1
  * Author URI: https://github.com/cairocoder01
  * GitHub Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting-provider-gcp
@@ -557,7 +559,7 @@ class DT_Data_Reporting_Provider_GCP_Plugin {
      * @return void
      */
     public function i18n() {
-        load_plugin_textdomain( 'dt_data_reporting_provider_gcp_plugin', false, trailingslashit( dirname( plugin_basename( __FILE__ ) ) ). 'languages' );
+        load_plugin_textdomain( 'disciple-tools-data-reporting-provider-gcp', false, trailingslashit( dirname( plugin_basename( __FILE__ ) ) ). 'languages' );
     }
 
     /**
@@ -618,9 +620,9 @@ function dt_data_reporting_provider_gcp_plugin_hook_admin_notice() {
     global $dt_data_reporting_provider_gcp_required_dt_theme_version;
     $wp_theme = wp_get_theme();
     $current_version = $wp_theme->version;
-    $message = __( "'Disciple Tools - Data Reporting Provider GCP' plugin requires 'Disciple Tools' theme to work. Please activate 'Disciple Tools' theme or make sure it is latest version.", "dt_data_reporting_provider_gcp_plugin" );
+    $message = __( "'Disciple Tools - Data Reporting Provider GCP' plugin requires 'Disciple Tools' theme to work. Please activate 'Disciple Tools' theme or make sure it is latest version.", "disciple-tools-data-reporting-provider-gcp" );
     if ( $wp_theme->get_template() === "disciple-tools-theme" ){
-        $message .= sprintf( esc_html__( 'Current Disciple Tools version: %1$s, required version: %2$s', 'dt_data_reporting_provider_gcp_plugin' ), esc_html( $current_version ), esc_html( $dt_data_reporting_provider_gcp_required_dt_theme_version ) );
+        $message .= sprintf( esc_html__( 'Current Disciple Tools version: %1$s, required version: %2$s', 'disciple-tools-data-reporting-provider-gcp' ), esc_html( $current_version ), esc_html( $dt_data_reporting_provider_gcp_required_dt_theme_version ) );
     }
     // Check if it's been dismissed...
     if ( ! get_option( 'dismissed-dt-data-reporting-provider-gcp', false ) ) { ?>
